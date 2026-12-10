@@ -23,7 +23,7 @@ screen.onkey(snake.right, "Right")
 is_game_on = True
 while is_game_on:
     screen.update() # Refresh screen
-    time.sleep(0.3) # Move the snake
+    time.sleep(0.1) # Move the snake
 
     snake.move()
 
