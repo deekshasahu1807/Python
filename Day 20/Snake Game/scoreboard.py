@@ -6,7 +6,8 @@ class Scoreboard(Turtle):
     def __init__(self):
         super().__init__()
         self.score = 0
-        self.highest_score = 0
+        with open("data.txt") as file:
+            self.highest_score = int(file.read())
         self.color("white")
         self.penup()
         self.hideturtle()
@@ -27,6 +28,7 @@ class Scoreboard(Turtle):
 
     def reset_high_score(self):
         if self.score > self.highest_score:
-            self.highest_score = self.score
+            with open("data.txt", mode="w") as file:
+                self.highest_score = file.write(f"{self.score}")
 
         self.score = 0
