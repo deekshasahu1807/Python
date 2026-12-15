@@ -35,13 +35,15 @@ while is_game_on:
 
     # Detect collision with wall
     if snake.head.xcor() > 290 or snake.head.xcor() < -290 or snake.head.ycor() > 290 or snake.head.ycor() < -290:
-        is_game_on = False
-        scoreboard.game_over()
+        # is_game_on = False
+        scoreboard.reset_high_score()
+        snake.reset_snakes()
 
     # Detect collision with tail
     for segment in snake.segments[1:]:
         if snake.head.distance(segment) < 10:
-            is_game_on = False
-            scoreboard.game_over()
+            # is_game_on = False
+            scoreboard.reset_high_score()
+            snake.reset_snakes()
 
 screen.exitonclick()
