@@ -8,13 +8,19 @@
 #
 # print(data)
 
-import csv
+# import csv
+#
+# with open("weather_data.csv") as data_file:
+#     data = csv.reader(data_file)
+#     temps = []
+#     for row in data:
+#         if row[1] != 'temp':
+#             temps.append(int(row[1]))
+#
+#     print("Temperatures: ", temps)
 
-with open("weather_data.csv") as data_file:
-    data = csv.reader(data_file)
-    temps = []
-    for row in data:
-        if row[1] != 'temp':
-            temps.append(int(row[1]))
+import pandas
 
-    print("Temperatures: ", temps)
+data = pandas.read_csv("weather_data.csv")
+
+print(data['temp'])
