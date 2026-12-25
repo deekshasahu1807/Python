@@ -31,12 +31,15 @@ while len(correct_guesses) < 50:
     # If user wants to exit the game
     if answer_state == "Exit":
         # Once user exits the game, store all the missing states in a CSV
-        missing_states = {
-            "states": []
-        }
-        for state in all_states_data:
-            if state not in correct_guesses:
-                missing_states['states'].append(state)
+        # missing_states = {
+        #     "states": []
+        # }
+        # for state in all_states_data:
+        #     if state not in correct_guesses:
+        #         missing_states['states'].append(state)
+
+        # Use List Comprehension instead of above code
+        missing_states = [state for state in all_states_data if state not in correct_guesses]
 
         missing_states_data = pandas.DataFrame(missing_states)
         missing_states_data.to_csv("missing_states.csv")
