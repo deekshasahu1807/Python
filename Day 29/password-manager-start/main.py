@@ -91,9 +91,29 @@ def save_password_fn():
             website_input.delete(0, END)
             password_input.delete(0, END)
 
+# ---------------------------- FIND PASSWORD ------------------------------- #
 
+def find_password_fn():
+    # If file does not exist
+    try:
+        # Read data from json file: json.load()
+        with open("data.json", "r") as data_file:
+            data = json.load(data_file)
+    except FileNotFoundError:
+        messagebox.showerror(title="Error", message="No data file found!")
+    else:
+        website_data = website_input.get().title()
+        if len(website_data) != 0:
+            if website_data in data:
+                messagebox.showinfo(title=website_data,
+                                       message=f"Email: {data[website_data]["email"]}"
+                                               f"\nPassword: {data[website_data]["password"]}")
+            else:
+                messagebox.showinfo(title="Oops", message="No details for the website exists")
+        else:
+            messagebox.showerror(title="Error", message="Please enter website data")
 
-# ---------------------------- UI SETUP ------------------------------- #
+            # ---------------------------- UI SETUP ------------------------------- #
 
 window = Tk()
 window.title("Password Manager")
@@ -107,9 +127,12 @@ canvas.grid(row=0, column=1)
 website = Label(text="Website:")
 website.grid(row=1, column=0)
 
-website_input = Entry(width=35)
-website_input.grid(row=1, column=1, columnspan=2)
+website_input = Entry(width=20)
+website_input.grid(row=1, column=1)
 website_input.focus()
+
+search_btn = Button(text="Search", width=11, command=find_password_fn)
+search_btn.grid(row=1, column=2)
 
 email_username = Label(text="Email/Username:")
 email_username.grid(row=2, column=0)
