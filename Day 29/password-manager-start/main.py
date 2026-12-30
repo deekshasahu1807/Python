@@ -1,7 +1,9 @@
+from json import JSONDecodeError
 from tkinter import *
 from tkinter import messagebox
 from random import choices, sample, choice, randint, shuffle
 import pyperclip
+import json
 
 SAVED_PASSWORD_DATA = "Website  | Username  | Password"
 BIG_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
@@ -44,19 +46,52 @@ def save_password_fn():
     username_data = email_username_input.get()
     password_data = password_input.get()
 
+    json_data = {
+        website_data :{
+            "email": username_data,
+            "password": password_data
+        }
+    }
+
     if len(website_data) == 0 or len(password_data) == 0:
         messagebox.showinfo("Oops", "Please make sure you have not left any fields empty!")
     else:
-        is_ok = messagebox.askokcancel(title=website_data, message=f"These are the details entered: \nEmail: {username_data}"
-                                                           f"\nPassword: {password_data}\nIs it okay to save them?")
-        if is_ok:
-            global SAVED_PASSWORD_DATA
-            SAVED_PASSWORD_DATA += f"\n{website_data}  | {username_data}  | {password_data}"
+        # is_ok = messagebox.askokcancel(title=website_data, message=f"These are the details entered: \nEmail: {username_data}"
+        #                                                    f"\nPassword: {password_data}\nIs it okay to save them?")
+        # if is_ok:
+        #     global SAVED_PASSWORD_DATA
+        #     SAVED_PASSWORD_DATA += f"\n{website_data}  | {username_data}  | {password_data}"
+        #
+        #     with open("data.txt", "a") as saved_password_file:
+        #         saved_password_file.write(SAVED_PASSWORD_DATA)
 
-            with open("data.txt", "a") as saved_password_file:
-                saved_password_file.write(SAVED_PASSWORD_DATA)
+        # Day 30: JSON -- read, write & update
+
+        # Write to a json file: json.dump()
+        # with open("data.json", "w") as saved_password_json_file:
+        #     json.dump(json_data, saved_password_json_file, indent=4)
+
+        # If file does not exist
+        try:
+            # Read data from json file: json.load()
+            with open("data.json", "r") as data_file:
+                data = json.load(data_file)
+        except FileNotFoundError:
+            with open("data.json", "w") as data_file:
+                json.dump(json_data, data_file, indent=4)
+        else:
+            # Update json file: json.update()
+            data.update(json_data)
+
+            # Saving the data again into the json file
+            with open("data.json", "w") as data_file:
+                json.dump(data, data_file, indent=4)
+                print(data)
+        finally:
             website_input.delete(0, END)
             password_input.delete(0, END)
+
+
 
 # ---------------------------- UI SETUP ------------------------------- #
 
